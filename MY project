@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VERTIX is a simple personal garage dashboard to manage vehicles, modifications and maintenance.">
+  <title>VERTIX | My Performance Garage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="VERTIX home">
+      <span class="brand-mark">V</span>
+      <span><strong>VERTIX</strong><small>MY PERFORMANCE GARAGE</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a class="active" href="#home">Home</a>
+      <a href="#garage">My Garage</a>
+      <a href="#builds">Modifications</a>
+      <a href="#maintenance">Maintenance</a>
+      <a href="#cost">Cost Calculator</a>
+      <a href="#service">Service</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-label="Featured cars">
+      <div class="hero-slides" id="heroSlides">
+        <div class="hero-slide active" style="background-image:url('assets/hero-muscle.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('assets/hero-challenger.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('assets/hero-track.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('assets/hero-racecar.jpg')"></div>
+      </div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="hero-meta"><span class="hero-live-dot"></span> PERSONAL GARAGE DASHBOARD <i></i> EST. 2026</div>
+        <p class="eyebrow">WELCOME TO YOUR GARAGE</p>
+        <h1>BUILD IT.<br><span>MAKE IT YOURS.</span></h1>
+        <p class="hero-copy">Keep your vehicles, upgrades and maintenance records together in one place.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#garage">Explore My Garage <span>→</span></a>
+          <a class="button button-outline" href="#builds">View Build Log</a>
+        </div>
+      </div>
+      <div class="hero-controls">
+        <button id="prevSlide" aria-label="Previous image">‹</button>
+        <div class="slide-dots" id="slideDots" aria-label="Choose hero image">
+          <button class="dot active" data-slide="0" aria-label="Slide 1"></button>
+          <button class="dot" data-slide="1" aria-label="Slide 2"></button>
+          <button class="dot" data-slide="2" aria-label="Slide 3"></button>
+          <button class="dot" data-slide="3" aria-label="Slide 4"></button>
+        </div>
+        <button id="nextSlide" aria-label="Next image">›</button>
+      </div>
+      <div class="hero-caption">PERSONAL GARAGE / VERTIX 001</div>
+      <div class="hero-scroll"><span>↓</span> SCROLL TO EXPLORE</div>
+    </section>
+
+    <section class="quick-stats wrap" aria-label="Garage summary">
+      <div class="stat-card"><span class="stat-icon">▣</span><div><strong id="vehicleCount">4</strong><small>VEHICLES</small></div></div>
+      <div class="stat-card"><span class="stat-icon">⚙</span><div><strong id="modCount">0</strong><small>MODIFICATIONS</small></div></div>
+      <div class="stat-card"><span class="stat-icon">✓</span><div><strong id="taskCount">0</strong><small>OPEN TASKS</small></div></div>
+      <div class="stat-card"><span class="stat-icon">₹</span><div><strong id="quoteCount">0</strong><small>SAVED ESTIMATES</small></div></div>
+    </section>
+
+    <section class="section wrap" id="garage">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / MY VEHICLES</p><h2>THE GARAGE</h2><p class="section-intro">Add your own vehicle and keep its basic details here.</p></div>
+        <span class="section-tag">LOCAL GARAGE</span>
+      </div>
+
+      <div class="panel add-panel">
+        <div class="panel-title"><div><h3>Add a vehicle</h3><p>Fields marked * are required.</p></div><span class="tiny-label">NEW ENTRY</span></div>
+        <form id="vehicleForm" class="form-grid vehicle-form">
+          <label>Vehicle number / registration *<input name="registration" required maxlength="18" placeholder="e.g. UP 16 AB 1234"></label>
+          <label>Vehicle name / model *<input name="name" required maxlength="50" placeholder="e.g. Honda Civic"></label>
+          <label>Vehicle type<select name="type"><option>Motorcycle</option><option>Car</option><option>SUV</option><option>Other</option></select></label>
+          <label>Engine / motor<input name="engine" maxlength="45" placeholder="e.g. 2.0L Turbo"></label>
+          <label>Power (BHP)<input name="power" type="number" min="0" max="5000" step="0.1" placeholder="e.g. 200"></label>
+          <label>Weight (kg)<input name="weight" type="number" min="0" max="10000" step="1" placeholder="e.g. 1450"></label>
+          <label>0–100 km/h (seconds)<input name="acceleration" type="number" min="0" max="120" step="0.1" placeholder="e.g. 5.5"></label>
+          <label>Fuel type<select name="fuel"><option>Petrol</option><option>Diesel</option><option>Electric</option><option>Hybrid</option><option>Other</option></select></label>
+          <div class="form-actions"><button class="button button-primary" type="submit">+ Add to garage</button><span id="vehicleMessage" class="form-message" role="status"></span></div>
+        </form>
+      </div>
+
+      <div class="garage-toolbar">
+        <div><strong>My collection</strong><small id="garageCountLabel">4 vehicles saved</small></div>
+        <div class="toolbar-controls">
+          <input type="search" id="vehicleSearch" placeholder="Search vehicles..." aria-label="Search vehicles">
+          <select id="vehicleFilter" aria-label="Filter vehicles"><option value="All">All types</option><option>Motorcycle</option><option>Car</option><option>SUV</option><option>Other</option></select>
+        </div>
+      </div>
+      <div class="vehicle-grid" id="vehicleList"></div>
+      <div class="empty-state hidden" id="garageEmpty">No vehicles match your search. Try a different name or add a vehicle above.</div>
+    </section>
+
+    <section class="section section-muted" id="builds">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / BUILD RECORDS</p><h2>MODIFICATION LOG</h2><p class="section-intro">Record what you changed on a particular vehicle.</p></div>
+          <span class="section-tag">OEM → YOUR SETUP</span>
+        </div>
+        <div class="active-vehicle-bar"><span>WORKING ON</span><strong id="buildActiveName">Suzuki Hayabusa</strong><select id="buildVehicleSelect" aria-label="Select vehicle for modifications"></select></div>
+        <div class="two-column">
+          <div class="panel">
+            <h3>Record a modification</h3>
+            <form id="modForm" class="stack-form">
+              <label>Part / parameter *<input name="part" required placeholder="e.g. Exhaust system"></label>
+              <label>Original / stock setup<input name="stock" placeholder="e.g. Standard exhaust"></label>
+              <label>New setup / modification *<input name="upgrade" required placeholder="e.g. Aftermarket slip-on"></label>
+              <div class="form-grid two-fields">
+                <label>Estimated cost (₹)<input name="cost" type="number" min="0" step="1" value="0"></label>
+                <label>Status<select name="status"><option>Planned</option><option>Completed</option></select></label>
+              </div>
+              <button class="button button-primary full-width" type="submit">Save modification</button>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><div><h3>My build history</h3><p>Records are stored separately for each vehicle.</p></div><span class="tiny-label" id="modVehicleTag">HAYABUSA</span></div>
+            <div id="modificationList" class="record-list"></div>
+            <p class="empty-note" id="modEmpty">No modifications recorded for this vehicle yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="maintenance">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 / SERVICE CHECKLIST</p><h2>KEEP IT ROAD-READY</h2><p class="section-intro">Add service reminders and mark each task when it is done.</p></div>
+        <span class="section-tag">MAINTENANCE</span>
+      </div>
+      <div class="active-vehicle-bar"><span>SELECTED VEHICLE</span><strong id="serviceActiveName">Suzuki Hayabusa</strong><select id="serviceVehicleSelect" aria-label="Select vehicle for maintenance"></select></div>
+      <div class="panel readiness-panel">
+        <div class="readiness-top"><div><h3>Maintenance progress</h3><p id="readinessText">0 of 0 tasks completed</p></div><strong id="readinessValue">0%</strong></div>
+        <div class="progress-track"><span id="readinessBar"></span></div>
+      </div>
+      <div class="two-column maintenance-columns">
+        <div class="panel">
+          <h3>Add a service task</h3>
+          <form id="taskForm" class="stack-form">
+            <label>Service item *<input name="task" required placeholder="e.g. Engine oil change"></label>
+            <label>Interval / reminder<input name="interval" placeholder="e.g. Every 5,000 km"></label>
+            <button class="button button-primary full-width" type="submit">+ Add task</button>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><div><h3>Service checklist</h3><p>Tick the box after completing a task.</p></div><span class="tiny-label">TO-DO</span></div>
+          <div id="maintenanceList" class="task-list"></div>
+          <p class="empty-note" id="taskEmpty">No service tasks yet. Add your first reminder.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="cost">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">04 / WORKSHOP PLANNING</p><h2>COST CALCULATOR</h2><p class="section-intro">Get a quick estimate before starting your next upgrade.</p></div>
+          <span class="section-tag">IN INDIAN RUPEES</span>
+        </div>
+        <div class="two-column cost-layout">
+          <div class="panel">
+            <h3>Estimate your build</h3>
+            <form id="costForm" class="form-grid two-fields">
+              <label class="span-two">Job / upgrade name<input name="job" required placeholder="e.g. Brake pad replacement"></label>
+              <label>Parts cost (₹)<input name="parts" type="number" min="0" step="1" value="5000" required></label>
+              <label>Labour hours<input name="hours" type="number" min="0" step="0.5" value="2" required></label>
+              <label>Rate per hour (₹)<input name="rate" type="number" min="0" step="1" value="500" required></label>
+              <label>GST (%)<input name="gst" type="number" min="0" max="100" step="0.1" value="18" required></label>
+              <button class="button button-primary full-width span-two" type="submit">Calculate estimate</button>
+            </form>
+          </div>
+          <div class="panel quote-panel">
+            <p class="eyebrow">ESTIMATE SUMMARY</p>
+            <h3 id="quoteJobName">Your workshop estimate</h3>
+            <p class="quote-vehicle">Vehicle: <strong id="quoteVehicleName">Suzuki Hayabusa</strong></p>
+            <div class="quote-line"><span>Parts cost</span><strong id="partsAmount">₹5,000.00</strong></div>
+            <div class="quote-line"><span>Labour cost</span><strong id="labourAmount">₹1,000.00</strong></div>
+            <div class="quote-line"><span>Subtotal</span><strong id="subtotalAmount">₹6,000.00</strong></div>
+            <div class="quote-line"><span>GST</span><strong id="gstAmount">₹1,080.00</strong></div>
+            <div class="quote-total"><span>Estimated total</span><strong id="totalAmount">₹7,080.00</strong></div>
+            <button class="button button-outline full-width" id="saveQuoteButton" type="button" disabled>Save this estimate</button>
+            <p class="form-message" id="quoteMessage" role="status"></p>
+          </div>
+        </div>
+        <div class="saved-quotes panel">
+          <div class="panel-title"><div><h3>Saved estimates</h3><p>Your previous calculations appear here.</p></div><button class="text-button" id="clearQuotes" type="button">Clear all</button></div>
+          <div id="quoteList" class="simple-list"></div>
+          <p class="empty-note" id="quoteEmpty">No estimates saved yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="service">
+      <div class="section-heading">
+        <div><p class="eyebrow">05 / SERVICE REQUEST</p><h2>PLAN A VISIT</h2><p class="section-intro">Save a service or test-ride request in your personal garage log.</p></div>
+        <span class="section-tag">LOCAL REQUEST LOG</span>
+      </div>
+      <div class="two-column service-layout">
+        <div class="panel">
+          <h3>New request</h3>
+          <form id="bookingForm" class="stack-form">
+            <label>Your name<input name="owner" required placeholder="Enter your name"></label>
+            <label>Select vehicle<select name="vehicle" id="bookingVehicleSelect" required></select></label>
+            <div class="form-grid two-fields">
+              <label>Request type<select name="kind"><option>General service</option><option>Test ride</option><option>Inspection</option><option>Modification consultation</option></select></label>
+              <label>Preferred date<input name="date" type="date" required></label>
+            </div>
+            <label>Notes (optional)<textarea name="notes" rows="3" placeholder="Tell us what you need..."></textarea></label>
+            <button class="button button-primary full-width" type="submit">Save request</button>
+            <p class="small-note">This is a local demo request. It is saved in this browser and is not sent to a real workshop.</p>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><div><h3>My requests</h3><p>Requests saved on this device.</p></div><span class="tiny-label">MY LOG</span></div>
+          <div id="bookingList" class="record-list"></div>
+          <p class="empty-note" id="bookingEmpty">No service requests saved yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="backup-band">
+      <div class="wrap backup-inner"><div><p class="eyebrow">YOUR DATA, YOUR CONTROL</p><h2>BACK UP YOUR GARAGE</h2><p>Download your vehicles, modifications, reminders and estimates as a JSON file.</p></div><div class="backup-actions"><button class="button button-primary" id="exportData" type="button">↓ Export garage data</button><label class="button button-outline import-button">↑ Import backup<input type="file" id="importData" accept=".json,application/json"></label></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark">V</span><span><strong>VERTIX</strong><small>MY PERFORMANCE GARAGE</small></span></a><p>Made as a frontend development project using HTML, CSS and JavaScript.</p><span>© 2026 VERTIX</span></div></footer>
+
+  <div class="music-player" aria-label="Music player">
+    <span class="music-note">♪</span><div class="music-info"><strong>Garage playlist</strong><small>Stardust — Music Sounds Better With You</small></div>
+    <audio id="garageAudio" controls preload="none"><source src="assets/stardust.mp3" type="audio/mpeg">Your browser does not support audio.</audio>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
